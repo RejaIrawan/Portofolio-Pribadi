@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Reza</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button class="nav-toggle" aria-label="Buka menu">☰</button>
+
+<div class="shell">
+
+  <nav class="layers">
+    <div class="layers-top">
+      <div class="brand">Reza<span class="dot">.</span></div>
+      <div class="role">SOFTWARE ENGINEERING STUDENT<br>UI/UX DESIGNER</div>
+
+      <div class="panel-label"><span>Pages</span><span>04</span></div>
+      <ul class="layer-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="project.html">Project</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </div>
+    <div class="layers-bottom">
+      <div class="status"><span class="led"></span> Tersedia untuk kolaborasi</div>
+    </div>
+  </nav>
+
+  <main class="canvas">
+    <div class="canvas-inner">
+
+      <section class="hero reveal">
+        <div class="eyebrow"><span class="swatch"></span><span class="tag">Contact / 04</span></div>
+        <h1>Mari terhubung</h1>
+        <p class="hero-lede">Terbuka untuk kolaborasi proyek, kesempatan magang, atau sekadar diskusi seputar desain dan data.</p>
+      </section>
+
+      <section class="section reveal">
+        <div class="contact-grid">
+          <div class="card bracket">
+            <span class="bl"></span><span class="br"></span>
+            <span class="coord">FORM</span>
+            <form id="contact-form">
+              <div class="field">
+                <label for="name">Nama</label>
+                <input id="name" type="text" placeholder="Nama kamu" required>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" placeholder="email@contoh.com" required>
+              </div>
+              <div class="field">
+                <label for="message">Pesan</label>
+                <textarea id="message" placeholder="Tulis pesan kamu di sini..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+            </form>
+          </div>
+
+          <div>
+            <div class="card bracket" style="margin-bottom:20px;">
+              <span class="bl"></span><span class="br"></span>
+              <span class="coord">DETAIL</span>
+              <ul class="contact-list">
+                <li><span>Email</span><a href="mailto:08reza.irawan@email.com">08reza.irawan@email.com</a></li>
+                <li><span>LinkedIn</span><a href="#" target="_blank" rel="noopener">linkedin.com/in/reza irawan</a></li>
+                <li><span>GitHub</span><a href="#" target="_blank" rel="noopener">github.com/rezairawan</a></li>
+                <li><span>Lokasi</span><span>Purwokerto, Indonesia</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>© 2026 Reza. Terima kasih sudah berkunjung.</span>
+        <span>Telkom University Purwokerto</span>
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
