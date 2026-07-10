@@ -1,256 +1,516 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Reza Irawan — Software Engineering Student & UI/UX Designer</title>
+    <meta charset="UTF-8">
 
-<meta name="description"
-content="Portofolio Reza Irawan - Software Engineering Student, UI/UX Designer, dan Web Developer.">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="style.css">
+    <title>Reza Irawan | Software Engineer</title>
+
+    <meta name="description"
+          content="Portfolio Reza Irawan - Software Engineer, Frontend Developer & UI/UX Designer">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
 
 </head>
+
 <body>
 
-<button class="nav-toggle" aria-label="Buka menu">☰</button>
+<div class="progress-scroll">
 
-<div class="shell">
+    <span></span>
 
-    <!-- Sidebar -->
+</div>
 
-    <nav class="layers">
+<!-- ===========================
+Cursor
+=========================== -->
 
-        <div class="layers-top">
+<div class="cursor"></div>
 
-            <div class="brand">
-                Reza<span class="dot">.</span>
-            </div>
+<!-- ===========================
+Navbar
+=========================== -->
 
-            <div class="role">
-                SOFTWARE ENGINEERING STUDENT
-                <br>
-                UI/UX DESIGNER
-            </div>
+<header class="navbar">
 
-            <div class="panel-label">
-                <span>Pages</span>
-                <span>04</span>
-            </div>
+    <div class="logo">
 
-            <ul class="layer-list">
+        Reza<span>.</span>
 
-                <li><a href="index.html" class="active">Home</a></li>
+    </div>
 
-                <li><a href="about.html">About</a></li>
+    <nav>
 
-                <li><a href="project.html">Project</a></li>
+        <a href="#home">Home</a>
 
-                <li><a href="contact.html">Contact</a></li>
+        <a href="#about">About</a>
 
-            </ul>
+        <a href="#projects">Projects</a>
 
-        </div>
-
-        <div class="layers-bottom">
-
-            <div class="status">
-
-                <span class="led"></span>
-
-                Tersedia untuk kolaborasi
-
-            </div>
-
-        </div>
+        <a href="#contact">Contact</a>
 
     </nav>
 
-    <!-- Main -->
+</header>
 
-    <main class="canvas">
+<!-- ===========================
+Hero
+=========================== -->
 
-        <div class="canvas-inner">
+<section
+id="home"
+class="hero">
 
-            <!-- Hero -->
+<div class="hero-left">
 
-            <section class="hero reveal">
+<span class="hero-tag">
 
-                <div class="eyebrow">
+SOFTWARE ENGINEER
 
-                    <span class="swatch"></span>
+</span>
 
-                    <span class="tag">
-                        Portfolio / 2026
-                    </span>
+<h1>
 
-                </div>
+Hi,
 
-                <h1>
+I'm
 
-                    Membangun solusi digital,
-                    <br>
-                    merancang antarmuka,
-                    <br>
-                    dan mengembangkan website.
+<span>
 
-                </h1>
+Reza Irawan
 
-                <p class="hero-lede">
+</span>
 
-                    Saya Reza Irawan, mahasiswa Program Studi Software Engineering
-                    di Telkom University Purwokerto.
-                    Saya memiliki ketertarikan pada bidang UI/UX Design dan
-                    Web Development. Saya senang merancang antarmuka yang modern,
-                    responsif, serta mengembangkan aplikasi berbasis web yang
-                    memberikan pengalaman terbaik bagi pengguna.
+</h1>
 
-                </p>
+<p>
 
-                <div class="btn-row">
+Saya merupakan mahasiswa
+Software Engineering yang
+berfokus pada Frontend Development,
+UI/UX Design,
+serta pengembangan Website Modern.
 
-                    <a href="project.html" class="btn btn-primary">
+</p>
 
-                        Lihat Project →
+<div class="hero-button">
 
-                    </a>
+<a href="#projects"
+class="btn-primary">
 
-                    <a href="contact.html" class="btn btn-ghost">
+Explore Project
 
-                        Hubungi Saya
+</a>
 
-                    </a>
+<a href="#contact"
+class="btn-outline">
 
-                </div>
+Contact Me
 
-            </section>
+</a>
 
-            <!-- Keahlian -->
+</div>
 
-<section class="section reveal">
+</div>
 
-    <div class="section-head">
-        <h2>Apa yang Saya Kerjakan</h2>
-    </div>
+<div class="hero-right">
 
-    <div class="grid-3">
+<div class="photo-box">
 
-        <!-- Project 1 -->
+<img
+src="assets/image1.png"
+alt="Reza">
 
-        <div class="card bracket">
+</div>
 
-            <span class="bl"></span>
-            <span class="br"></span>
-
-            <span class="coord">
-                01 / WEB & MOBILE
-            </span>
-
-            <h3>KSM Tanjung</h3>
-
-            <p>
-                Aplikasi pencatatan keuangan berbasis web dan mobile yang
-                membantu pengguna mengelola transaksi keuangan, memantau
-                pemasukan dan pengeluaran, serta menyediakan akses
-                pelanggan dan admin dalam satu sistem terintegrasi.
-            </p>
-
-            <div class="chip-row">
-                <span class="chip">HTML</span>
-                <span class="chip">CSS</span>
-                <span class="chip">JavaScript</span>
-                <span class="chip">Laravel</span>
-            </div>
-
-        </div>
-
-        <!-- Project 2 -->
-
-        <div class="card bracket">
-
-            <span class="bl"></span>
-            <span class="br"></span>
-
-            <span class="coord">
-                02 / WEBSITE
-            </span>
-
-            <h3>CV. Amrita Jayasri</h3>
-
-            <p>
-                Sistem Pengadaan Barang berbasis web yang dirancang untuk
-                membantu proses pengelolaan supplier, permintaan barang,
-                pembelian, persediaan, serta penyusunan laporan agar
-                proses bisnis menjadi lebih efektif dan terorganisir.
-            </p>
-
-            <div class="chip-row">
-                <span class="chip">HTML</span>
-                <span class="chip">CSS</span>
-                <span class="chip">PHP</span>
-                <span class="chip">MySQL</span>
-            </div>
-
-        </div>
-
-        <!-- Project 3 -->
-
-        <div class="card bracket">
-
-            <span class="bl"></span>
-            <span class="br"></span>
-
-            <span class="coord">
-                03 / ERP SYSTEM
-            </span>
-
-            <h3>Libraz POS</h3>
-
-            <p>
-                Aplikasi ERP berbasis web yang membantu perusahaan
-                mengelola proses penjualan, pembelian, persediaan,
-                keuangan, serta data pelanggan dalam satu platform
-                sehingga operasional bisnis menjadi lebih efektif
-                dan efisien.
-            </p>
-
-            <div class="chip-row">
-                <span class="chip">HTML</span>
-                <span class="chip">CSS</span>
-                <span class="chip">JavaScript</span>
-                <span class="chip">ERP</span>
-            </div>
-
-        </div>
-
-    </div>
+</div>
 
 </section>
 
-            <footer>
+<!-- ===========================
+About
+=========================== -->
 
-                <span>
+<section
+id="about"
+class="about">
 
-                    © 2026 Reza Irawan.
+<div class="section-title">
 
-                </span>
+<span>
 
-                <span>
+ABOUT
 
-                    Telkom University Purwokerto
+</span>
 
-                </span>
+<h2>
 
-            </footer>
+Creating Digital Experiences
+With Modern Technology.
 
-        </div>
-
-    </main>
+</h2>
 
 </div>
+
+<div class="about-grid">
+
+<div>
+
+<p>
+
+Saya merupakan mahasiswa
+Software Engineering
+Telkom University Purwokerto
+yang memiliki ketertarikan
+pada Frontend Development,
+UI/UX Design,
+serta pengembangan Website.
+
+</p>
+
+<p>
+
+Saya senang membangun
+website modern,
+responsif,
+dan memiliki pengalaman pengguna
+yang sederhana namun elegan.
+
+</p>
+
+</div>
+
+<div class="about-info">
+
+<div>
+
+<h3>
+
+Education
+
+</h3>
+
+<p>
+
+Software Engineering
+
+</p>
+
+</div>
+
+<div>
+
+<h3>
+
+University
+
+</h3>
+
+<p>
+
+Telkom University Purwokerto
+
+</p>
+
+</div>
+
+<div>
+
+<h3>
+
+Email
+
+</h3>
+
+<p>
+
+08reza.irawan@gmail.com
+
+</p>
+
+</div>
+
+<div>
+
+<h3>
+
+Location
+
+</h3>
+
+<p>
+
+Bandung
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===========================
+PROJECTS
+=========================== -->
+
+<section
+id="projects"
+class="projects">
+
+<div class="section-title">
+
+<span>
+
+PROJECTS
+
+</span>
+
+<h2>
+
+Selected Works
+
+</h2>
+
+</div>
+
+<div class="project-item">
+
+<div class="project-image">
+
+<img
+src="assets/project_1_ksmtanjung.png"
+alt="KSM Tanjung">
+
+</div>
+
+<div class="project-content">
+
+<span>01</span>
+
+<h3>
+
+KSM Tanjung
+
+</h3>
+
+<p>
+
+Aplikasi pencatatan keuangan
+berbasis Web & Mobile
+yang membantu pengguna
+mengelola transaksi
+secara modern.
+
+</p>
+
+<div class="tech-stack">
+
+<span>Laravel</span>
+
+<span>MySQL</span>
+
+<span>JavaScript</span>
+
+<span>Bootstrap</span>
+
+</div>
+
+<div class="project-button">
+
+</div>
+
+</div>
+
+</div>
+
+<div class="project-item reverse">
+
+<div class="project-image">
+
+<img
+src="assets/project_2_amrita.png"
+alt="CV Amrita">
+
+</div>
+
+<div class="project-content">
+
+<span>02</span>
+
+<h3>
+
+CV. Amrita Jayasri
+
+</h3>
+
+<p>
+
+Website Sistem
+Pengadaan Barang
+untuk membantu
+pengelolaan supplier,
+stok,
+dan pembelian.
+
+</p>
+
+<div class="tech-stack">
+
+<span>PHP</span>
+
+<span>MySQL</span>
+
+<span>JavaScript</span>
+
+<span>CSS</span>
+
+</div>
+
+<div class="project-button">
+
+</div>
+
+</div>
+
+</div>
+
+<div class="project-item">
+
+<div class="project-image">
+
+<img
+src="assets/project_3_libraz.png"
+alt="Libraz POS">
+
+</div>
+
+<div class="project-content">
+
+<span>03</span>
+
+<h3>
+
+Libraz POS
+
+</h3>
+
+<p>
+
+ERP System
+untuk mengelola
+penjualan,
+pembelian,
+stok,
+dan keuangan
+perusahaan.
+
+</p>
+
+<div class="tech-stack">
+
+<span>ERP</span>
+
+<span>Inventory</span>
+
+<span>Sales</span>
+
+<span>Finance</span>
+
+</div>
+
+<div class="project-button">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===========================
+CONTACT
+=========================== -->
+
+<section
+id="contact"
+class="contact">
+
+<div class="section-title">
+
+<span>
+
+CONTACT
+
+</span>
+
+<h2>
+
+Let's Build Something Great
+
+</h2>
+
+</div>
+
+<div class="contact-box">
+
+<a href="mailto:08reza.irawan@gmail.com">
+
+Gmail
+
+</a>
+
+<a href="https://www.linkedin.com/in/reza-irawan-a764433a4" target="_blank">
+
+LinkedIn
+
+</a>
+
+<a href="https://github.com/RejaIrawan" target="_blank">
+
+GitHub
+
+</a>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+
+© 2026 Reza Irawan
+
+</p>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 
 <script src="script.js"></script>
 
 </body>
+
 </html>
