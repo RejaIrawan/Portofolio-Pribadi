@@ -1,330 +1,212 @@
-gsap.to(".photo-box",{
-
-y:120,
-
-ease:"none",
-
-scrollTrigger:{
-
-trigger:".hero",
-
-scrub:true
-
-}
-
-});
-
-gsap.to("body::before",{
-
-y:150
-
-});
-
 /* ===========================
-   LENIS
+   GSAP / LENIS / CURSOR
+   (only run on pages that actually load these libraries,
+   e.g. index.html — prevents crashing about/project/contact pages)
 =========================== */
 
-const lenis = new Lenis({
+if (typeof gsap !== "undefined") {
 
-    duration: 1.2,
+    gsap.to(".photo-box", {
+        y: 120,
+        ease: "none",
+        scrollTrigger: {
+            trigger: ".hero",
+            scrub: true
+        }
+    });
 
-    smoothWheel: true,
+    gsap.from(".hero-left>*", {
+        y: 80,
+        opacity: 0,
+        duration: 1,
+        stagger: .15,
+        ease: "power3.out"
+    });
 
-    smoothTouch: false
+    gsap.from(".photo-box", {
+        opacity: 0,
+        scale: .8,
+        duration: 1.2,
+        delay: .3,
+        ease: "power3.out"
+    });
 
-});
+    gsap.utils.toArray("section").forEach(section => {
+        gsap.from(section, {
+            opacity: 0,
+            y: 80,
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: {
+                trigger: section,
+                start: "top 80%"
+            }
+        });
+    });
 
-function raf(time) {
+    gsap.utils.toArray(".skill-card").forEach(card => {
+        gsap.to(card, {
+            y: -10,
+            duration: 2,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+            delay: Math.random()
+        });
+    });
 
-    lenis.raf(time);
+    gsap.utils.toArray(".project-item").forEach(item => {
+        gsap.from(item, {
+            x: -120,
+            opacity: 0,
+            duration: 1,
+            scrollTrigger: {
+                trigger: item,
+                start: "top 80%"
+            }
+        });
+    });
+
+    gsap.utils.toArray(".project-image").forEach(img => {
+        gsap.from(img, {
+            scale: .8,
+            opacity: 0,
+            duration: 1.2,
+            scrollTrigger: {
+                trigger: img,
+                start: "top 80%"
+            }
+        });
+    });
+}
+
+if (typeof Lenis !== "undefined") {
+
+    const lenis = new Lenis({
+        duration: 1.2,
+        smoothWheel: true,
+        smoothTouch: false
+    });
+
+    function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+    }
 
     requestAnimationFrame(raf);
-
 }
 
-requestAnimationFrame(raf);
-
 /* ===========================
-   CURSOR
-=========================== */
-
-const cursor = document.querySelector(".cursor");
-
-window.addEventListener("mousemove", (e) => {
-
-    cursor.style.left = e.clientX + "px";
-
-    cursor.style.top = e.clientY + "px";
-
-});
-
-document.querySelectorAll("a,button,.skill-card,.project-item")
-.forEach(el => {
-
-    el.addEventListener("mouseenter", () => {
-
-        cursor.style.width = "50px";
-        cursor.style.height = "50px";
-        cursor.style.background = "rgba(212,175,55,.18)";
-
-    });
-
-    el.addEventListener("mouseleave", () => {
-
-        cursor.style.width = "22px";
-        cursor.style.height = "22px";
-        cursor.style.background = "transparent";
-
-    });
-
-});
-
-/* ===========================
-   NAVBAR
+   NAVBAR (index.html) — hide on scroll down, style on scroll
 =========================== */
 
 const navbar = document.querySelector(".navbar");
 
-window.addEventListener("scroll", () => {
+if (navbar) {
 
-    if (window.scrollY > 60) {
+    let lastScroll = 0;
 
-        navbar.style.background = "rgba(0,0,0,.85)";
-        navbar.style.padding = "18px 8%";
-        navbar.style.backdropFilter = "blur(20px)";
+    window.addEventListener("scroll", () => {
 
-    } else {
-
-        navbar.style.background = "rgba(0,0,0,.25)";
-        navbar.style.padding = "28px 8%";
-
-    }
-
-});
-
-/* ===========================
-   HERO
-=========================== */
-
-gsap.from(".hero-left>*", {
-
-    y: 80,
-
-    opacity: 0,
-
-    duration: 1,
-
-    stagger: .15,
-
-    ease: "power3.out"
-
-});
-
-gsap.from(".photo-box", {
-
-    opacity: 0,
-
-    scale: .8,
-
-    duration: 1.2,
-
-    delay: .3,
-
-    ease: "power3.out"
-
-});
-
-/* ===========================
-   REVEAL SECTION
-=========================== */
-
-gsap.utils.toArray("section").forEach(section => {
-
-    gsap.from(section, {
-
-        opacity: 0,
-
-        y: 80,
-
-        duration: 1,
-
-        ease: "power3.out",
-
-        scrollTrigger: {
-
-            trigger: section,
-
-            start: "top 80%"
-
+        if (window.scrollY > 60) {
+            navbar.style.background = "rgba(0,0,0,.85)";
+            navbar.style.backdropFilter = "blur(20px)";
+        } else {
+            navbar.style.background = "rgba(0,0,0,.35)";
         }
 
-    });
-
-});
-
-gsap.utils.toArray(".skill-card").forEach(card=>{
-
-gsap.to(card,{
-
-y:-10,
-
-duration:2,
-
-repeat:-1,
-
-yoyo:true,
-
-ease:"sine.inOut",
-
-delay:Math.random()
-
-})
-
-})
-
-/* ===========================
-   PROJECT
-=========================== */
-
-gsap.utils.toArray(".project-item").forEach(item => {
-
-    gsap.from(item, {
-
-        x: -120,
-
-        opacity: 0,
-
-        duration: 1,
-
-        scrollTrigger: {
-
-            trigger: item,
-
-            start: "top 80%"
-
+        const current = window.pageYOffset;
+        if (current > lastScroll && current > 120) {
+            navbar.style.transform = "translateY(-100%)";
+        } else {
+            navbar.style.transform = "translateY(0)";
         }
-
+        lastScroll = current;
     });
-
-});
+}
 
 /* ===========================
-   SKILL
+   ACTIVE MENU (index.html one-pager)
 =========================== */
 
-document.querySelectorAll(".skill-card")
-.forEach(card => {
-
-    card.addEventListener("mousemove", e => {
-
-        const rect = card.getBoundingClientRect();
-
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-
-        card.style.background = `
-        radial-gradient(circle at ${x}px ${y}px,
-        rgba(212,175,55,.20),
-        #111 60%)`;
-
-    });
-
-    card.addEventListener("mouseleave", () => {
-
-        card.style.background = "#111";
-
-    });
-
-});
-
-/* ===========================
-   ACTIVE MENU
-=========================== */
-
-const sections = document.querySelectorAll("section");
-
+const sections = document.querySelectorAll("section[id]");
 const navLinks = document.querySelectorAll(".navbar nav a");
 
-window.addEventListener("scroll", () => {
+if (sections.length && navLinks.length) {
 
-    let current = "";
+    window.addEventListener("scroll", () => {
 
-    sections.forEach(sec => {
+        let current = "";
 
-        const top = sec.offsetTop - 120;
+        sections.forEach(sec => {
+            const top = sec.offsetTop - 120;
+            if (window.scrollY >= top) {
+                current = sec.getAttribute("id");
+            }
+        });
 
-        if (scrollY >= top) {
-
-            current = sec.getAttribute("id");
-
-        }
-
+        navLinks.forEach(link => {
+            link.classList.remove("active");
+            if (link.getAttribute("href") === "#" + current) {
+                link.classList.add("active");
+            }
+        });
     });
-
-    navLinks.forEach(link => {
-
-        link.classList.remove("active");
-
-        if (link.getAttribute("href") === "#" + current) {
-
-            link.classList.add("active");
-
-        }
-
-    });
-
-});
-
-gsap.utils.toArray(".project-image").forEach(img=>{
-
-gsap.from(img,{
-
-scale:.8,
-
-opacity:0,
-
-duration:1.2,
-
-scrollTrigger:{
-
-trigger:img,
-
-start:"top 80%"
-
 }
 
-})
+/* ===========================
+   SCROLL PROGRESS BAR
+=========================== */
 
-})
+const progress = document.querySelector(".progress-scroll span");
 
-const progress=document.querySelector(".progress-scroll span");
-
-window.addEventListener("scroll",()=>{
-
-const h=document.documentElement.scrollHeight-window.innerHeight;
-
-const s=(window.scrollY/h)*100;
-
-progress.style.width=s+"%";
-
-});
-
-let lastScroll=0;
-
-window.addEventListener("scroll",()=>{
-
-const current=window.pageYOffset;
-
-if(current>lastScroll){
-
-navbar.style.transform="translateY(-100%)";
-
-}else{
-
-navbar.style.transform="translateY(0)";
-
+if (progress) {
+    window.addEventListener("scroll", () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        const s = h > 0 ? (window.scrollY / h) * 100 : 0;
+        progress.style.width = s + "%";
+    });
 }
 
-lastScroll=current;
+/* ===========================
+   MOBILE SIDEBAR TOGGLE
+   (about.html / project.html / contact.html)
+=========================== */
 
-});
+const navToggle = document.querySelector(".nav-toggle");
+const layers = document.querySelector(".layers");
+
+if (navToggle && layers) {
+
+    // overlay used to close the drawer by tapping outside it
+    const overlay = document.createElement("div");
+    overlay.className = "shell-overlay";
+    document.body.appendChild(overlay);
+
+    function closeMenu() {
+        layers.classList.remove("open");
+        overlay.classList.remove("active");
+        navToggle.setAttribute("aria-expanded", "false");
+    }
+
+    function openMenu() {
+        layers.classList.add("open");
+        overlay.classList.add("active");
+        navToggle.setAttribute("aria-expanded", "true");
+    }
+
+    navToggle.addEventListener("click", () => {
+        if (layers.classList.contains("open")) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+    });
+
+    overlay.addEventListener("click", closeMenu);
+
+    // close the drawer after tapping a nav link (mobile UX)
+    layers.querySelectorAll(".layer-list a").forEach(link => {
+        link.addEventListener("click", closeMenu);
+    });
+}
